@@ -1,0 +1,29 @@
+.popup-inn-list > .pickup-block {
+    margin-bottom: 24px;
+    cursor: pointer;
+}
+.popup-inn-list > .pickup-block:last-child {
+    margin-bottom: 0;
+}
+.popup-inn-list .select-button:after {
+    content: 'Выбрать';
+}
+.popup-inn-list-item-fields {
+    display: flex;
+    gap: 10px;
+}
+
+#innSelectBlock {
+    display: none;
+}
+
+@media (max-width: 622px) {
+    .popup-inn-list .pickup-block,
+    .popup-inn-list .pickup-block.active {
+        border-radius: 0;
+        border: 0;
+        border-bottom: 1px solid rgba(161, 161, 161, 0.30);
+        padding: 16px;
+        padding-left: 56px;
+    }
+}

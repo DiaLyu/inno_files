@@ -1,0 +1,40 @@
+/*Table*/
+table.sale_personal_order_detail
+{
+	width:100%!important;
+	background-color:#1db4b5;
+	border-collapse:collapse;
+	font-size:13px;
+}
+.content table{
+	width:100%!important;
+}
+
+/*Table head*/
+table.sale_personal_order_detail th
+{
+	background: #1db4b5;
+	color: #fff;
+}
+
+/* Table cells and heads*/
+table.sale_personal_order_detail th, table.sale_personal_order_detail td
+{
+	padding: 8px;
+	vertical-align:top;
+}
+
+.sale_personal_order_detail_no_border
+{
+	border: 0px;
+	padding: 3px;
+	vertical-align:top;
+}
+
+.sale_personal_order_detail td.click:hover {
+	cursor: pointer;
+}
+
+table.sale_personal_order_detail tbody tr:nth-child(2) td:last-child {
+	border-bottom: 1px solid #b1b1b1 !important;
+}

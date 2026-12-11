@@ -1,0 +1,212 @@
+.course-question-form {
+    display: flex;
+    gap: 20px;
+    border-radius: 40px 40px 40px 3px;
+    background: #00B7B7;
+    color: #FFF;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+    .course-question-form .form-image {
+        flex: 0 0 344px;
+        background-image: url('/local/templates/inno-2025/images/book-tooth.gif');
+        background-size: 110% auto;
+        background-repeat: no-repeat;
+        border-radius: 40px 0 0 3px;
+        background-position-y: 10px;
+        background-position-x: 10px;
+    }
+
+    .course-question-form .form-content {
+        position: relative;
+        padding: 24px 40px;
+        display: flex;
+        gap: 20px;
+    }
+
+        .course-question-form .form-content .form-title {
+            flex-grow: 1;
+            align-self: center;
+        }
+
+        .course-question-form .form-content .form-title .title {
+            font-size: 44.471px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: normal;
+            margin-bottom: 20px;
+        }
+
+        .course-question-form .form-content .form-title .description {
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 24.706px;
+        }
+
+        .course-question-form .form-content .form {
+            flex: 0 0 340px;
+        }
+
+            .course-question-form .form-content .form .transition-gradient-hover-button {
+                margin: 20px 0;
+                width: 100%;
+                height: 60px;
+            }
+
+.course-statistics {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+    .course-statistics > div {
+        padding: 30px 0px;
+        border-radius: 20px 20px 20px 3px;
+        background: #00B7B7;
+        flex-grow: 1;
+        flex-basis: 0;
+        color: #FFF;
+        text-align: center;
+        height: 130px;
+    }
+        .course-statistics > div > div {
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 26px;
+        }
+        .course-statistics > div > div:first-child {
+            font-size: 34px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 40px;
+            letter-spacing: -0.4px;
+        }
+
+
+
+
+        .course-question-form-shade {
+            background: #00B7B7;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 4;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            color: #FFF;
+            font-size: 20px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: normal;
+            opacity: 0;
+            height: 0;
+            transition-property: opacity;
+            transition-duration: 500ms;
+        }
+
+        .course-question-form-shade img {
+            height: 75px;
+            width: 75px;
+        }
+
+        .course-question-form-shade .title {
+            font-size: 46px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 56px;
+        }
+
+        .course-question-form-shade .white-close-button {
+            height: 26px;
+            width: 26px;
+            background-image: url('/local/templates/inno-2025/images/icons/close-white.svg');
+            position: absolute;
+            right: 22px;
+            top: 22px;
+            background-size: contain;
+            cursor: pointer;
+            transition-duration: 500ms;
+        }
+
+@media (max-width: 1200px) {
+        .course-question-form .form-image {
+            display: none;
+        }
+
+        .course-question-form .form-content .form {
+            flex: 0 0 457px;
+        }
+
+        .course-question-form .form-content .form-title {
+            align-self: start;
+            padding-top: 25px;
+        }
+        .course-statistics > div {
+            padding: 20px 0px;
+            height: 110px;
+        }
+}
+
+@media (max-width: 1032px) {
+        .course-question-form .form-content .form {
+            flex: 0 0 350px;
+        }
+}
+
+@media (max-width: 818px) {
+    .course-question-form .form-content {
+        padding: 20px 30px;
+    }
+        .course-question-form .form-content .form {
+            flex: 0 0 266px;
+        }
+
+            .course-question-form .form-content .form-title .title {
+                font-size: 34px;
+            }
+
+            .course-question-form .form-content .form-title .description {
+                font-size: 14px;
+            }
+
+    .course-statistics {
+        gap: 10px;
+    }
+        .course-statistics > div > div {
+            font-size: 11px;
+            line-height:normal;
+        }
+        .course-statistics > div > div:first-child {
+            font-size: 26px;
+            line-height:normal;
+        }
+        .course-statistics > div {
+            height: 88px;
+        }
+}
+
+@media (max-width: 622px) {
+    .course-question-form .form-content {
+        padding: 60px 30px 50px 30px;
+        flex-direction: column;
+        gap: 40px;
+    }
+
+            .course-question-form .form-content .form-title .title {
+                font-size: 37px;
+            }
+    .course-statistics {
+        flex-wrap: wrap;
+    }
+    .course-statistics > div {
+        border-radius: 20px;
+        flex: 0 0 calc(50% - 5px);
+    }
+
+}

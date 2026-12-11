@@ -1,0 +1,3 @@
+<?php
+
+$MESS['COMLY_IMAGECONVERTER_UNINSTALL_COMPLETE'] = 'Модуль удалён.';

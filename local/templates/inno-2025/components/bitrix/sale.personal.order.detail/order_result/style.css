@@ -1,0 +1,9 @@
+.full-cart-table td:first-child, .full-cart-table tfoot td:first-child {
+    border-left: 1px solid #b1b1b1;
+}
+.full-cart-table tfoot td {
+    border-bottom: 1px solid #b1b1b1;
+}
+.full-cart-table tfoot td:last-child {
+    border-right: 1px solid #b1b1b1;
+}

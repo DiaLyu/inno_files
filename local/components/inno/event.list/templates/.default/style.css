@@ -1,0 +1,272 @@
+.events .item{
+	position: relative;
+	color: #0c0c0c;
+}
+.events .item img{
+	width: 100%;
+}
+/**/
+.events .item.right{
+	text-align: right;
+}
+/*
+.events .right .event-content{
+	padding: 4% 4%;
+}*/
+
+.events .item.right .event-content .name{
+    margin-left: calc(100% - 530px);
+}
+
+.events .event-content{
+	/*position: absolute;
+	top: 0px;
+	left: 8%;*/
+	padding: 4% 7%;
+}
+.events .element{
+	padding: 0px 6%;
+	margin-bottom: 20px;
+}
+.events .element .element-left {
+	/*width: 700px;*/
+	float: left;
+}
+.events .element .element-right{
+	float: right;
+}
+.events .element .element-info-box{
+    padding: 12px 35px;
+    font-size: 16px;
+
+    /*margin-right: 110px;*/
+}
+.events .element .element-right .element-info-box{
+	/*margin-right: 0px;
+   margin-left: 110px;*/
+}
+
+.events .element .element-right  .event-info{
+    margin-right: 0px;
+    margin-left:50px;
+    cursor: pointer;
+}
+.element-date-show{
+	margin-top: 15px;
+	text-align: left;
+}
+.element-date-show a{
+	color:#0c0c0c;
+	text-decoration: underline;
+	font-family: "GothamProLight";
+}
+.events .element .element-info-box .btn{
+
+    padding: 13px 65px;
+    margin-top: 10px;
+}
+
+.events .element  table{
+	width: 100%;
+	margin-top: 30px;
+	font-family: "GothamProLight";
+	font-size: 14px;
+}
+.events .element  table td{
+	padding-bottom: 20px
+}
+.events .element-left table td:last-child{
+	padding-left: 20px;
+}
+.events .element-right table td:first-child{
+	padding-right: 20px;
+}
+
+.events .item.right .event-content {
+	background-position:left top !important;
+}
+
+.events .event-content{
+    background-size: auto;
+	background-repeat:no-repeat;
+	background-position:right top;
+    height: 520px;
+}
+
+.events .event-content .day,
+.events .event-content .date{
+	font-family: "GothamProBold";
+	font-size: 23px;
+	line-height: 23px;
+}
+.events .event-content .day{
+	font-size: 33px;
+    line-height: 33px;
+}
+.events .event-content .date span a{
+	font-family: "GothamProLight";
+	font-size: 13px;
+	color: #0c0c0c;
+	text-decoration: underline;
+	margin-left: 26px;
+}
+.events .event-content .adress{
+	font-family: "GothamProLight";
+	font-size: 13px;
+	margin-top: 30px;
+}
+.events .event-info{
+    padding: 12px 0px;
+    width: 265px;
+    border: solid 1px #3096c4;
+    border-radius: 14px;
+    font-family: "GothamProBold";
+	text-transform: uppercase;
+	text-align: center;
+    margin-right: 50px;
+    font-size: 13px;
+	/*-moz-border-image: -moz-linear-gradient(top, #3096c4 0%, #58585a 100%);
+    -webkit-border-image: -webkit-linear-gradient(top, #3096c4 0%, #58585a 100%);
+    border-image: linear-gradient(to bottom, #3096c4 0%, #58585a 100%);
+    border-image-slice: 1;*/
+}
+
+.events .event-info-archive{
+	padding: 12px 0px;
+	width: 265px;
+	border: solid 1px #3096c4;
+	border-radius: 14px;
+	font-family: "GothamProBold";
+	text-transform: uppercase;
+	text-align: center;
+	margin-right: 50px;
+	font-size: 13px;
+	/*-moz-border-image: -moz-linear-gradient(top, #3096c4 0%, #58585a 100%);
+    -webkit-border-image: -webkit-linear-gradient(top, #3096c4 0%, #58585a 100%);
+    border-image: linear-gradient(to bottom, #3096c4 0%, #58585a 100%);
+    border-image-slice: 1;*/
+}
+
+
+.events .event-content .name{
+	font-family: "GothamProBold";
+    font-size: 20px;
+    line-height: 26px;
+    width: 570px;
+    margin-top: 39px;
+}
+.events .event-content .name a{
+    color: #0c0c0c;
+}
+.events .event-content .desc{
+	font-family: "GothamProLight";
+	font-size: 13px;
+	line-height: 20px;
+	margin-top: 26px;
+}
+.events .btn-blue{
+/*	margin-top: 40px; */
+}
+/*
+@media screen and (max-width:1300px)
+{
+    .date{font-size:24px;line-height:24px}
+    .day{font-size:35px;}
+    .date{font-size:23.4px;}
+}*/
+.events .no-result{
+	display: flex;
+  padding: 30px;
+  align-items: center;
+  text-align: center;
+
+     /*  border: dotted #ccc 2px;
+         margin: 30px auto; */
+}
+.events .no-result img{
+  padding: 30px;
+  max-height: 300px;
+}
+.events .no-result div{
+	font-size: 28px;
+  line-height: 1.5;
+  padding-left: 30px;
+  color: #16b6b7;
+}
+body .wrapper{
+	min-height: initial;
+}
+
+.events a.find-out-more {
+	margin: 10px 0;
+}
+
+.cost {
+	font-size: 20px;
+}
+
+.events div.event-content {
+	/* height: auto; */
+	height:422px;
+
+}
+
+/* mobile */
+
+.mobile .events .cost{
+	font-size:17px;
+}
+.mobile .events .item.right{
+	text-align: left;
+}
+
+.mobile .events .event-content{
+	background: #f5f5f5;
+	background-image: none !important;
+	height: auto;
+	padding: 5%;
+}
+
+.mobile .events .item.right .event-content .name{
+	margin-left: 0;
+}
+
+.mobile .events .event-content .name{
+	width: auto;
+}
+
+.mobile .events .element .element-info-box{
+	padding: 12px 0;
+}
+
+.mobile .element-right{
+	float: none;
+}
+
+.mobile .events .element table td{
+	font-size: 10px;
+}
+
+.mobile .events .element .event-info{
+	margin-left: 10px;
+	width: auto;
+	border: none;
+}
+
+.mobile .events .element .element-info-box .btn{
+    padding: 13px 35px;
+    width: 100%;
+}
+
+.mobile .events .no-result{
+	display: block;
+}
+
+.mobile .events .no-result img{
+  height: 165px;
+}
+
+.mobile .events .no-result div{
+	font-size: 18px;
+  padding-left: 0;
+}

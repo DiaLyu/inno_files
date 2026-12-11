@@ -1,0 +1,1 @@
+<a href="/legal/inno_privacy_policy.pdf" download="">Политика конфиденциальности</a>

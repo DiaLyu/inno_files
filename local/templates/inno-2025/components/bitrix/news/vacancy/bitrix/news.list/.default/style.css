@@ -1,0 +1,18 @@
+.vakancy--list {display: flex;flex-direction: column;gap:16px;margin-bottom: 24px}
+.vakancy--item {background-color: var(--back--light);border-radius:10px;padding:14px 16px;display: flex;gap:16px;justify-content: space-between}
+.vakancy--item-left {flex-grow:1;display: flex;flex-direction: column;gap:8px;}
+.vakancy--item-title {font-family: 'Inter';font-weight: 600;font-size: 18px;line-height: 140%;color:var(--text)}
+
+.metro--color {width: 10px;height:10px;border-radius: 3px;display: inline-block}
+.vakancy--item-row {display: flex;flex-wrap: wrap;gap:7px;font-family: Inter;font-weight: 400;font-size: 16px;line-height: 140%;letter-spacing: 0%;color:var(--text--light)}
+
+@media all and (max-width: 767px) {
+    .vacancy--box {flex-wrap: wrap}
+    .vacancy--side {width: 100%}
+}
+
+@media all and (max-width: 550px) {
+    .vakancy--item {flex-wrap: wrap}
+    .vakancy--item-right {width: 100%;}
+    .vakancy--item-right .btn--light{width: 100%;}
+}

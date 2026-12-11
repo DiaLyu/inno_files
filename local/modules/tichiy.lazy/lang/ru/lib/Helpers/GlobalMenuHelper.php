@@ -1,0 +1,3 @@
+<?php
+$MESS['GENERAL_TITLE_MENU_TEXT']  = 'ATichiy';
+$MESS['GENERAL_TITLE_MENU_TITLE'] = 'Lazy load';

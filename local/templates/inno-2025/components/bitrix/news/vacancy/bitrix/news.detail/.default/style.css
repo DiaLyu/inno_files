@@ -1,0 +1,15 @@
+body .vacancy--box {gap:24px;}
+.vacancies__list {margin-bottom: 24px;}
+.vacancies__list:last-child {margin-bottom: 0;}
+.vacancies__list h4 {font-family: 'Inter';font-weight: 600;font-size: 20px;line-height: 140%;margin-bottom: 16px;}
+.vacancies__income {font-family: 'Inter';font-weight: 500;font-size: 18px;line-height: 140%;}
+.condition-item {color: #072626;font-family: "Inter";font-size: 16px;font-style: normal;font-weight: 600;line-height: 140%;}
+.condition-item p {display: flex;align-items: center;gap: 0.25rem;margin-bottom: 8px;}
+.condition-item span {color: rgba(7, 38, 38, 0.8);font-weight: 400;}
+.vacancies__condition {display: inline-block;padding: 1rem;border-radius: 16px;border: 1px solid var(--border);background: var(--back--lighter);columns: 2;margin-bottom: 24px;}
+.vacancies__metro {position: relative;padding-left: 1rem;color: rgba(7, 38, 38, 0.8);font-family: "Inter";font-size: 16px;font-style: normal;font-weight: 400;line-height: 140%;}
+.vacancies__metro:before {content: "";position: absolute;top: 50%;left: 0;width: 10px;height: 10px;background: var(--color);border-radius: 4px;transform: translate(0, -50%);}
+
+@media all and (max-width: 767px) {
+	.vacancies__condition {columns: 1;}
+}

@@ -1,0 +1,44 @@
+.user-box-info, .user-box-password
+{
+}
+.clearfix{
+	clear: both;
+}
+
+.user-box-info .form-row > label,
+.user-box-password .form-row > label{
+	width: auto!important;
+    text-align: center!important;
+    display: block!important;
+    margin-right: 40px;
+}
+font.notetext{
+	font-size: 20px;
+}
+
+.mobile .user-box-info, .user-box-password
+{
+	width: 100%;
+	float: none;
+}
+
+.mobile .user-box-info{
+	margin-bottom: 20px;
+}
+
+.delivery-block .delivery-details #sea-right-arrow {
+	height: 24px;
+	width: 24px;
+	position: absolute;
+	right: 16px;
+	top: calc(50% - 12px);
+	cursor: pointer;
+}
+
+.delivery-block {
+	border: 1px solid #d2d2d2;
+	border-radius: 5px;
+	margin: 15px 0;
+	padding: 10px;
+}
+

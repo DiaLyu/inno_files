@@ -1,0 +1,10 @@
+@media (max-width: 622px) {
+    .news_image_desc {
+        display: none;
+    }
+}
+@media (min-width: 622px) {
+    .news_image_mob {
+        display: none;
+    }
+}

@@ -1,0 +1,1 @@
+<?php require_once ($_SERVER["DOCUMENT_ROOT"] . '/local/components/tichiy/uni.forms/form/vakancy.php');?>

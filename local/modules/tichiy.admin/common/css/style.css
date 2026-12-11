@@ -1,0 +1,9 @@
+#global_menu_menu_tichiy .adm-main-menu-item-icon {
+    height: 48px;
+    background: rgba(0, 0, 0, 0) url("../img/loading-process.png") no-repeat scroll center center;
+    opacity: 1;
+    background-size: 28px;
+    background-repeat: no-repeat;
+    background-position: center center;
+    filter: brightness(0) invert(1) !important;
+}

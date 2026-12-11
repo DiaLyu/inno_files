@@ -1,0 +1,10 @@
+.footer--column a span,.footer--column a
+{-moz-transition: all 0.5s;-webkit-transition: all 0.5s;-o-transition: all 0.5s;-ms-transition: all 0.5s;will-change: contents}
+
+.footer--column a{color:var(--text-light)}
+.footer--column a:hover{color:var(--second-color)}
+.footer--column li{padding: 12px 0}
+.footer--column a span{border-bottom: 1px dotted transparent}
+.footer--column a:hover span{border-bottom: 1px dotted var(--second-color)}
+
+.menu--header a {font-family: "Montserrat Bold"}

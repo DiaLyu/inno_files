@@ -1,0 +1,1 @@
+<?/*<a href="/auth/?register=yes" class="btn">Зарегистрироваться</a>*/?>

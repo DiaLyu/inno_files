@@ -1,0 +1,30 @@
+.cards__wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.item-card {
+    width: 50%;
+}
+
+.item-card img {
+    width: 250px;
+    height: 250px;
+}
+
+.welcome-text {
+	text-align: center;
+    padding: 20px;
+    border-color: #0C7B7C;
+    background-color: #DCEEF3;
+    font-weight: bold;
+}
+
+.td-line-through {
+    text-decoration: line-through;
+}
+
+.new-price {
+    color: red;
+}

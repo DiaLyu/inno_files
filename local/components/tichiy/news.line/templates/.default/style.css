@@ -1,0 +1,8 @@
+.sections--description{margin-bottom: 20px}
+.sections--description p{font-size: 14px;color: #585858;margin-bottom: 10px}
+
+.sections--single-slide .splide__pagination{bottom: -25px;}
+.sections--single-slide .splide__pagination__page{width: 16px;height: 16px;opacity: 1;transition: .5s}
+.sections--single-slide .splide__pagination__page.is-active{background-color: var(--orange)}
+.sections--single-slide .splide__pagination__page:hover{background-color: var(--orange);opacity: 1}
+.sections--single-slide a{text-decoration: none}

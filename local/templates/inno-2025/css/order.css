@@ -1,0 +1,432 @@
+.method-of-obtaining {
+	height: 48px;
+	display: flex;
+	align-items: center;
+	flex-shrink: 0;
+	background-color: #f6f6f6;
+	border: 1px solid #dddddd;
+	padding: 1px;
+	
+	border-radius: 8px;
+	box-shadow: 0px 1px 4px 0px rgba(0, 0, 0, 0.05) inset;
+}
+.method-of-obtaining > div {
+	display: flex;
+	justify-content: center;
+	align-items: center; 
+	border-radius: 8px;
+	height: 100%;
+	flex-grow: 1;
+	text-align: center;
+	cursor: pointer;
+}
+.method-of-obtaining > div > a {
+	width: 100%;
+    border-right: 1px solid #dddddd;
+	padding-left: 10px;
+	padding-right: 10px;
+}
+.method-of-obtaining > div.active > a,
+.method-of-obtaining > div:last-child > a {
+    border-right: 0;
+}
+.method-of-obtaining > div.active {
+	background-color: #1DB4B5;
+	color: white;
+	cursor: default;
+}
+
+.delivery-info {
+	margin-top: 24px;
+	margin-bottom: 48px;
+}
+.delivery-info > div {
+	display: none;
+}
+
+.pickup-block {
+	padding: 16px;
+	padding-left: 56px;
+	border-radius: 8px;
+	position: relative;
+	border: 1px solid rgba(161, 161, 161, 0.30);
+}
+.pickup-block.active {
+	border: 2px solid #1DB4B5;
+	padding: 15px;
+	padding-left: 55px;
+}
+
+.pickup-block p {
+	margin: 0;
+	margin-bottom: 12px;
+}
+.pickup-block p:last-child {
+	margin: 0;
+}
+.pickup-block p.sub-header {
+	font-size: 18px;
+}
+.pickup-block p.sub-info {
+	font-size: 12px;
+	color: #626262;
+}
+.pickup-block .check-icon {
+	position: absolute;
+	left: 16px;
+	top: 16px;
+}
+.pickup-block .context-menu {
+	position: absolute;
+	right: 16px;
+	top: 16px;
+}
+
+
+.delivery-block .delivery-details {
+	padding: 16px;
+	padding-right: 35px;
+	border-radius: 8px;
+	background: #F6F6F6;
+	position: relative;
+}
+.delivery-block .delivery-details .sea-right-arrow {
+	height: 24px;
+	width: 24px;
+	position: absolute;
+	right: 16px;
+	top: calc(50% - 12px);
+	cursor: pointer;
+}
+.delivery-block .delivery-details p {
+	margin: 0;
+	padding: 0;
+	margin-bottom: 16px;
+	font-size: 16px;
+	font-weight: 400;
+}
+.delivery-block .delivery-details p:last-child {
+	margin: 0;
+}
+.delivery-block .delivery-details p .phone {
+	color: #626262;
+}
+.delivery-block .delivery-option {
+	display: flex;
+	padding: 16px;
+	border-radius: 8px;
+	border: 1px solid #A1A1A1;
+	margin-bottom: 16px;
+	align-items: center;
+	cursor: pointer;
+}
+
+.check-icon {
+	width: 24px;
+	height: 24px;
+	flex-basis: 24px;
+	align-self: start;
+	flex-shrink: 0;
+	background-image: url('../images/icons/circle.svg');
+}
+.active > .check-icon {
+	background-image: url('../images/icons/sea-ok.svg');
+}
+
+.delivery-block .delivery-option > .option-info {
+	flex-grow: 1;
+	display: flex;
+	flex-wrap: wrap;
+	margin-left: 16px;
+	margin-right: 16px;
+	max-width: calc(100% - 56px);
+}
+.delivery-block .delivery-option > .option-info > .title-date-and-price {
+	flex-grow: 1;
+	display: flex;
+}
+.delivery-block .delivery-option > .option-info > .title-date-and-price > div {
+	width: 50%;
+	font-size: 18px;
+	font-weight: 500;
+}
+.delivery-block .delivery-option > .option-info > .title-date-and-price > div.date-and-price {
+	font-size: 12px;
+	font-weight: 400;
+}
+
+.delivery-block .delivery-option > .option-info > .option-icon {
+	width: 55px;
+	flex-basis: 55px;
+}
+.delivery-block .delivery-option > .option-info >  > .option-icon > img {
+	max-width: 55px;
+}
+.delivery-block .delivery-option > .option-info > .option-icon img {max-width: 55px}
+.delivery-block .delivery-option > .option-info > .date-time-interval {
+	width: 100%;
+	margin-top: 8px;
+	padding-top: 8px;
+	border-top: 1px solid #F6F6F6;
+	display: none;
+}
+.delivery-block .delivery-option.active > .option-info > .date-time-interval {
+	display: block;
+}
+
+.delivery-block .delivery-option > .option-info > .date-time-interval > .date-time-interval-title {
+	color: #626262;
+	font-family: Inter;
+	font-size: 12px;
+	font-style: normal;
+	font-weight: 400;
+	line-height: 14px;
+	margin-top: 8px;
+	margin-bottom: 8px;
+}
+.date-interval-outer {
+	width: 100%;
+	overflow-x: auto;
+	margin-top: 8px;
+	margin-bottom: 8px;
+}
+
+.date-interval-outer .date-interval-inner {
+	display: flex;
+}
+.date-interval-outer .date-interval-inner > div {
+	padding: 12px 16px;
+	border-radius: 8px;
+	border: 1px solid #A1A1A1;
+	margin-right: 16px;
+	cursor: pointer;
+}
+.date-interval-outer .date-interval-inner > div:last-child {
+	margin-right: 0;
+}
+.date-interval-outer .date-interval-inner > div.disabled {
+	background-color: #F6F6F6;
+	color: #A1A1A1;
+	cursor: default;
+}
+.date-interval-outer .date-interval-inner > div.active {
+	border: 2px solid #1DB4B5;
+	padding: 11px 15px;
+}
+
+.time-select {
+	width: 100%;
+    max-width: 300px;
+}
+
+
+.delivery-block .delivery-option.active {
+	border: 2px solid #1DB4B5;
+	padding: 15px;
+}
+
+
+
+
+.agreement-block {
+	font-size: 18px;
+	font-weight: 500;
+}
+
+
+
+#order-container {
+	position: relative;
+}
+
+
+.order-positions > hr:last-child {
+	display: none;
+}
+
+
+
+
+.payment-methods-outer {
+	width: 100%;
+	overflow-x: auto;
+	margin-bottom: 32px; 
+}
+
+.payment-methods-outer .payment-methods-inner {
+	display: flex;
+}
+
+.payment-methods-outer .payment-methods-inner .method {
+	display: flex;
+	width: 146px;
+	padding: 16px;
+	flex-direction: column;
+	align-items: center;
+	flex-shrink: 0;
+	border-radius: 8px;
+	border: 1px solid #A1A1A1;
+	margin-right: 16px;
+	cursor: pointer;
+	text-align: center;
+}
+.payment-methods-outer .payment-methods-inner .method span {margin-top: auto}
+.payment-methods-outer .payment-methods-inner .method.active {
+	border: 2px solid #1DB4B5;
+	padding: 15px;
+}
+
+.payment-methods-outer .payment-methods-inner .method:last-child {
+	margin-right: 0;
+}
+.payment-methods-outer .payment-methods-inner .method > img {
+	margin-bottom: 16px;
+	max-height: 30px;
+	max-width: 100%;
+}
+.centered-label {
+	width: 100%;
+	text-align: center;
+}
+
+.order-body .order-total {
+	padding: 16px;
+}
+.order-body .order-total .order-total-row {
+	width: 100%;
+	display: flex;
+	flex-shrink: 0;
+	margin-bottom: 16px;
+}
+.order-body .order-total .order-total-row > div {
+	width: 50%;
+	
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 24px;
+}
+.order-body .order-total .order-total-row > div.delivery-cost {
+	line-height: 48px;
+}
+.order-body .order-total .order-total-row > div:last-child {
+	text-align: right;
+	font-size: 16px;
+	font-weight: 700;
+}
+.order-body .order-total .order-total-row > div.discount-value {
+	color: #EE505A;
+}
+.order-body .order-total .order-total-row.total > div {
+	font-size: 18px;
+	font-weight: 500;
+	width: auto;
+}
+.order-body .order-total .order-total-row.total > div {
+	line-height: 32px;
+}
+.order-body .order-total .order-total-row.total > div:last-child {
+	flex-grow: 1;
+	font-size: 26px;
+	font-weight: 600;
+}
+.order-body .order-total .total-buttons .save-order:after {
+	content: 'Оформить заказ';
+}
+
+.popup-buttons-block {	
+	margin-top: 32px;
+}
+
+.delivery-addresses-list > div > .pickup-block {
+	margin-bottom: 24px;
+	cursor: pointer;
+}
+.delivery-addresses-list > div > .pickup-block:last-child {
+	margin-bottom: 0;
+}
+.delivery-addresses-list .select-button:after {
+	content: 'Выбрать';
+}
+.delivery-addresses-list .add-address-button:after {
+	content: '+ Добавить новый адрес';
+}
+.popup-buttons-block > button {
+	margin-right: 16px;
+	padding-left: 32px;
+	padding-right: 32px;
+}
+
+.delivery-addresses-edit.client-type {
+	width: 380px;
+	max-width: 100%;
+}
+.delivery-addresses-edit .cancel-save-address-button:after {
+	content: 'Отмена';
+}
+.delivery-addresses-edit .save-address-button:after {
+	content: 'Сохранить';
+}
+
+
+.order-comment {
+	margin-bottom: 16px;
+}
+
+@media (max-width: 1042px) {
+	.payment-methods-outer .payment-methods-inner .method {
+		width: 180px;
+	}
+	.order-body .order-total .order-total-row > div.delivery-cost {
+		line-height: 24px;
+	}
+}
+
+@media (max-width: 818px) {
+	.payment-methods-outer .payment-methods-inner .method {
+		width: 131px;
+	}
+}
+
+@media (max-width: 622px) {
+	.payment-methods-outer .payment-methods-inner .method {
+		width: 120px;
+	}
+	.delivery-block .delivery-option > .check-icon {
+		align-self: self-start;
+	}
+	.delivery-block .delivery-option > .option-info > .title-date-and-price {
+		display: block;
+	}
+	.delivery-block .delivery-option > .option-info > .title-date-and-price > div {
+		width: 100%;
+	}
+	.delivery-block .delivery-option > .option-info > .title-date-and-price > div.date-and-price {
+		margin-top: 8px;
+	}
+	
+	.popup-buttons-block > button {
+		width: 100%;
+		margin-bottom: 8px;
+	}
+	
+	.delivery-addresses-list .pickup-block,
+	.delivery-addresses-list .pickup-block.active {
+		border-radius: 0;
+		border: 0;
+		border-bottom: 1px solid rgba(161, 161, 161, 0.30);
+		padding: 16px;
+		padding-left: 56px;
+	}
+
+	.product-item-count-price-column {
+		padding-left: 113px;
+	}
+}
+
+.total-policy {font-size: 12px;display: flex;flex-direction: column;gap:12px;margin-bottom: 20px}
+.total-policy .custom-checkbox:not(:disabled):not(:checked)+label::before{border-color:#ccc !important;}
+.total-policy .custom-checkbox:not(:disabled):checked+label::before{border-color:var(--main) !important;}
+
+.btn.btn-primary.--disabled {background-color: #ccc !important;}
+
+.payment--note {color:#777;font-size: 12px}

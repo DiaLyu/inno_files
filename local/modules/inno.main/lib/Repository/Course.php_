@@ -1,0 +1,319 @@
+<?php
+
+namespace Inno\Main\Repository;
+
+use Bitrix\Iblock\Elements\ElementEducationCoursesV4Table;
+use Bitrix\Iblock\IblockTable;
+use Bitrix\Main\ArgumentException;
+use Bitrix\Main\Diag\Debug;
+use Bitrix\Main\ObjectPropertyException;
+use Bitrix\Main\SystemException;
+use Bitrix\Main\Type\DateTime;
+use CFile;
+use Inno\Main\Traits\SingletonTrait;
+
+class Course
+{
+    use SingletonTrait;
+
+    private int $iblockId;
+    private string $courseDetailPageUrl;
+    private $entityCourse;
+
+    /**
+     * @throws ObjectPropertyException
+     * @throws SystemException
+     * @throws ArgumentException
+     */
+    private function __construct()
+    {
+        $iblock = IblockTable::getList(['select' => ['ID', 'DETAIL_PAGE_URL'], 'filter' => ['CODE' => 'educationCoursesV4']])->fetch();
+        if (!empty($iblock)) {
+            $this->iblockId = $iblock['ID'];
+            $this->courseDetailPageUrl = $iblock['DETAIL_PAGE_URL'];
+        } else {
+            throw new SystemException('Не создан инфоблок с кодом educationCoursesV4');
+        }
+        $this->compileEntity();
+    }
+
+    private function compileEntity(): void
+    {
+        $this->entityCourse = \Bitrix\Iblock\Model\Section::compileEntityByIblock($this->iblockId);
+    }
+
+    /**
+     * @param array $filter
+     * @return array
+     * @throws ArgumentException
+     * @throws ObjectPropertyException
+     * @throws SystemException
+     */
+    private function getByFilter(array $filter = [], array $cardsFilter = []): array
+    {
+        $currentDate = new DateTime();
+        $preFilter = ['ACTIVE' => 'Y'/*, 'UF_DATE_START' => $currentDate->getTimestamp()*/];
+
+        $filter = array_merge($preFilter, $filter);
+        $lectorIDS = [];
+
+
+
+        $courses = $this->entityCourse::getList([
+            'select' => [
+                '*',
+                'UF_LECTORS',
+                'UF_HTML_BLOCK_1',
+                'UF_HTML_BLOCK_2',
+                'UF_HTML_BLOCK_3',
+                'UF_HTML_BLOCK_4',
+                'UF_HTML_BLOCK_5',
+                'UF_HTML_BLOCK_6',
+                'UF_HTML_BLOCK_7',
+                'UF_HTML_BANNER',
+                'UF_COURSE_CERTIFICATE_FILE',
+                'UF_COURSE_CERTIFICATE_DESCRIPTION',
+                'UF_COURSE_PHOTOGALLERY',
+                'UF_EDUCATION_SEO_TEXT',
+                //'UF_DATE_START',
+            ],
+            'filter' => $filter,
+            'cache' => [
+                'ttl' => 3600,
+                'cache_joins' => true
+            ]
+        ])->fetchAll();
+            $lectors = \Bitrix\Iblock\Elements\ElementEducationLectorsTable::getList([
+                'select' => [
+                    '*',
+                    'LECTOR_LABELS_VALUE' => 'LECTOR_LABELS.VALUE',
+                    'LECTOR_BIO_VALUE' => 'LECTOR_BIO.VALUE',
+                    'LECTOR_ABOUT_VALUE' => 'LECTOR_ABOUT.VALUE',
+                    'LECTOR_LABELS_IN_COURSE_ON_TITLE_VALUE' => 'LECTOR_LABELS_IN_COURSE_ON_TITLE.VALUE',
+                    'LECTOR_LABELS_IN_COURSE_ON_CARD_VALUE' => 'LECTOR_LABELS_IN_COURSE_ON_CARD.VALUE',
+                    'DETAIL_PAGE_URL' => 'IBLOCK.DETAIL_PAGE_URL',
+                    'LECTOR_POSITION_VALUE' => 'LECTOR_POSITION.VALUE',
+                    'LECTOR_IS_HIDE_VALUE' => 'LECTOR_IS_HIDE.ITEM.XML_ID',
+                    'LECTOR_PHOTO_BANNER_VALUE' => 'LECTOR_PHOTO_BANNER.VALUE'
+                ],
+                'filter' => ['ACTIVE' => 'Y'],
+                'cache' => [
+                    'ttl' => 3600,
+                    'cache_joins' => true
+                ]
+            ])->fetchAll();
+
+            foreach ($lectors as &$lector) {
+                $lector['DETAIL_PAGE_URL'] = \CIBlock::ReplaceDetailUrl($lector['DETAIL_PAGE_URL'], $lector, true, false);
+                $previewPicture = CFile::GetFileArray($lector['PREVIEW_PICTURE']);
+                $lector['PREVIEW_PICTURE'] = $previewPicture;
+                unset($previewPicture);
+
+                $lector['LECTOR_LABELS_VALUE'] = unserialize($lector['LECTOR_LABELS_VALUE']);
+                $lector['LECTOR_BIO_VALUE'] = unserialize($lector['LECTOR_BIO_VALUE']);
+                $lector['LECTOR_ABOUT_VALUE'] = unserialize($lector['LECTOR_ABOUT_VALUE']);
+                $lector['LECTOR_LABELS_IN_COURSE_ON_TITLE_VALUE'] = unserialize($lector['LECTOR_LABELS_IN_COURSE_ON_TITLE_VALUE']);
+                $lector['LECTOR_LABELS_IN_COURSE_ON_CARD_VALUE'] = unserialize($lector['LECTOR_LABELS_IN_COURSE_ON_CARD_VALUE']);
+
+                $lector['LECTOR_PHOTO_BANNER'] = CFile::GetFileArray($lector['LECTOR_PHOTO_BANNER_VALUE']);
+            }
+
+        $coursesIds = [];
+        foreach ($courses as $courseKey => $course) {
+            $coursesIds[] = $course['ID'];
+            $previewPicture = CFile::GetFileArray($course['PICTURE']);
+            $courses[$courseKey]['PICTURE'] = $previewPicture;
+            unset($previewPicture);
+            foreach ($course['UF_COURSE_CERTIFICATE_FILE'] as $file) {
+                $file = CFile::GetFileArray($file);
+                $courses[$courseKey]['UF_COURSE_CERTIFICATE_FILE'][] = $file;
+                unset($file);
+            }
+
+            foreach ($course['UF_COURSE_PHOTOGALLERY'] as $file) {
+                $file = CFile::GetFileArray($file);
+                $courses[$courseKey]['UF_COURSE_PHOTOGALLERY'][] = $file;
+                unset($file);
+            }
+
+            unset($lector);
+            foreach ($lectors as $lector) {
+                if (in_array($lector['ID'], $course['UF_LECTORS'])) {
+                    $courses[$courseKey]['LECTORS'][] = $lector;
+                }
+            }
+
+            $course['SECTION_CODE'] = $course['CODE'];
+            $courses[$courseKey]['DETAIL_PAGE_URL'] = \CIBlock::ReplaceDetailUrl($this->courseDetailPageUrl, $course, true, false);
+
+            $ipropSectionValues = new \Bitrix\Iblock\InheritedProperty\SectionValues($this->iblockId, $course['ID']);
+            $courses[$courseKey]['SEO'] = $ipropSectionValues->getValues();
+        }
+
+        $preCardsFilter = [
+            'IBLOCK_SECTION_ID' => $coursesIds,
+            'ACTIVE' => 'Y'
+        ];
+        $cardsFilter = array_merge($preCardsFilter, $cardsFilter);
+
+        $cards = ElementEducationCoursesV4Table::getList([
+            'select' => [
+                '*',
+                'EDUCATIONS_COURSES_CITIES.ELEMENT',
+                'EDUCATIONS_COURSES_DATE',
+                'EDUCATIONS_COURSES_DATE_END',
+                'EDUCATIONS_COURSES_TIME_START',
+                'EDUCATIONS_COURSES_TIME_END',
+                'EDUCATIONS_COURSES_ACTIONS.ELEMENT',
+                'EDUCATIONS_COURSES_PRICE',
+                'EDUCATIONS_COURSES_SPECIAL_COURSE.ITEM',
+                'EDUCATIONS_COURSES_IS_NOTIFICATION.ITEM',
+                'EDUCATIONS_COURSES_NOTIFICATION_TEXT',
+                'EDUCATIONS_COURSES_ADDRESS'
+            ],
+            'order' => [
+                'EDUCATIONS_COURSES_DATE.VALUE' => 'ASC'
+            ],
+            'filter' => $cardsFilter,
+            'cache' => [
+                'ttl' => 3600,
+                'cache_joins' => true
+            ]
+        ])->fetchCollection();
+
+        $cardsResult = [];
+        foreach ($cards as $card) {
+            $cardFields = [];
+
+            $cardFields['ID'] = $card->getId();
+            $cardFields['CITY'] = $card->getEducationsCoursesCities()->getElement()->getName();
+
+            $cardFields['DATE'] = $card->getEducationsCoursesDate()->getValue();
+            $objDateTime = DateTime::createFromPhp(new \DateTime($cardFields['DATE']));
+            $cardFields['DATE_VIEW'] = FormatDate('j F Y', $objDateTime->getTimestamp());
+            $cardFields['DAY'] = FormatDate('j', $objDateTime->getTimestamp());
+            $cardFields['MONTH'] = FormatDate('F', $objDateTime->getTimestamp());
+            $cardFields['WEEK_DAY'] = FormatDate('D', $objDateTime->getTimestamp());
+            unset($objDateTime);
+
+            $cardFields['DATE_END'] = $card->getEducationsCoursesDateEnd()->getValue();
+            if (!empty($cardFields['DATE_END'])) {
+                $objDateTime = DateTime::createFromPhp(new \DateTime($cardFields['DATE_END']));
+                $cardFields['DATE_END'] = FormatDate('j', $objDateTime->getTimestamp());
+            }
+            unset($objDateTime);
+
+            $cardFields['TIME_START'] = $card->getEducationsCoursesTimeStart()->getValue();
+            $objDateTime = DateTime::createFromPhp(new \DateTime($cardFields['TIME_START']));
+            $cardFields['TIME_START'] = FormatDate('H:i', $objDateTime->getTimestamp());
+            unset($objDateTime);
+
+            $cardFields['TIME_END'] = $card->getEducationsCoursesTimeEnd()->getValue();
+            $objDateTime = DateTime::createFromPhp(new \DateTime($cardFields['TIME_END']));
+            $cardFields['TIME_END'] = FormatDate('H:i', $objDateTime->getTimestamp());
+
+            $actions = [];
+            foreach ($card->getEducationsCoursesActions()->getAll() as $action) {
+                $actions[] = $action->getElement()->fillEducationActionPercent()->getValue();
+            }
+            $cardFields['ACTIONS'] = $actions;
+            $cardFields['PRICE'] = $card->getEducationsCoursesPrice()->getValue();
+            $cardFields['SPECIAL_COURSE'] = $card->getEducationsCoursesSpecialCourse()->getItem()->getXmlId() == 'Y';
+            $cardFields['IS_NOTIFICATION'] = $card->getEducationsCoursesIsNotification()->getItem()->getXmlId() == 'Y';
+
+            if ($cardFields['IS_NOTIFICATION']) {
+                $cardFields['NOTIFICATION_TEXT'] = $card->getEducationsCoursesNotificationText()->getValueList();
+            }
+            $cardFields['ADDRESS'] = $card->getEducationsCoursesAddress()->getValue();
+
+            foreach ($courses as $course) {
+                if ($course['ID'] == $card->getIblockSectionId()) {
+                    $cardFields['NAME'] = $course['NAME'];
+                    $cardFields['PICTURE'] = $course['PICTURE'];
+                    $cardFields['LECTORS'] = $course['LECTORS'];
+                    $cardFields['DETAIL_PAGE_URL'] = $course['DETAIL_PAGE_URL'];
+                }
+            }
+
+            $cardsResult[$cardFields['ID']] = $cardFields;
+        }
+
+        return ['courses' => $courses, 'cardsResult' => $cardsResult, 'lectors' => $lectors];
+    }
+
+    /**
+     */
+    public function getActions($ID): array
+    {
+        $elementsEntity = \Bitrix\Iblock\IblockTable::compileEntity('educationActions');
+
+        $ACTIONS = [];
+
+        $query = new \Bitrix\Main\Entity\Query($elementsEntity);
+        $query
+            ->setFilter([
+                'ID' => $ID,
+            ])
+            ->setSelect([
+                'ID',
+
+                //Кастомные свойства
+                'TP_' => 'EDUCATION_ACTION_PERCENT',
+            ]);
+
+        $result = $query->exec();
+
+        while ($el = $result->fetch()) {
+            if($el['TP_VALUE'] && !in_array($el['TP_VALUE'], $ACTIONS))
+                $ACTIONS[] = (int)$el['TP_VALUE'];
+        }
+
+        return $ACTIONS;
+    }
+
+    /**
+     * @throws ObjectPropertyException
+     * @throws SystemException
+     * @throws ArgumentException
+     */
+    public function getByDateYear(): array
+    {
+        $currentDate = new DateTime();
+
+        /*$futureDate = $currentDate->add('11M');
+        $lastDay = $futureDate->format('t.m.Y');
+        $filterDate = new DateTime($lastDay);
+
+        $currentDate2 = new DateTime();
+        //return $this->getByFilter([], ['><EDUCATIONS_COURSES_DATE.VALUE' => [$currentDate2->format('Y-m-d H:i:s'),$filterDate->format('Y-m-d H:i:s')]]);
+        //return $this->getByFilter([], ['>=EDUCATIONS_COURSES_DATE.VALUE' => new \Bitrix\Main\Type\DateTime()]);
+        */
+        //return $this->getByFilter([], ['>=EDUCATIONS_COURSES_DATE_VALUE' => ConvertDateTime(date('d.m.Y'), "YYYY-MM-DD")." 00:00:00"]);
+        return $this->getByFilter([], ['>=EDUCATIONS_COURSES_DATE.VALUE' => ConvertDateTime(date('d.m.Y'), "YYYY-MM-DD")." 00:00:00"]);
+    }
+
+    /**
+     * @throws ArgumentException
+     * @throws ObjectPropertyException
+     * @throws SystemException
+     */
+    public function getAll()
+    {
+        return $this->getByFilter();
+    }
+
+    public function getByLectorId($lectorId)
+    {
+        return $this->getByFilter(['UF_LECTORS' => $lectorId], ['>=EDUCATIONS_COURSES_DATE.VALUE' => ConvertDateTime(date('d.m.Y'), "YYYY-MM-DD")." 00:00:00"]);
+    }
+
+    public function getByCode($code)
+    {
+        $return = $this->getByFilter(['CODE' => $code]);
+        $courses = $return['courses'];
+        $course = array_shift($courses);
+        unset($return['courses']);
+        $return['course'] = $course;
+        return $return;
+    }
+}

@@ -1,0 +1,15 @@
+.catalog-section-bottom{
+        margin-top: 20px;
+        text-align: justify;
+        padding: 15px;
+        list-style: auto;
+}
+
+.catalog-section-bottom >  ul{
+        padding: 15px;
+}
+
+.catalog-section-bottom > ul > li{
+        list-style: inside;
+        list-style-position: outside;
+}
