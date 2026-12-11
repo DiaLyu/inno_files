@@ -30,7 +30,9 @@ class Init
         global $APPLICATION;
 
         if (
-            \CSite::InDir('/personal/')
+            \CSite::InDir('/basket/')
+            || \CSite::InDir('/order/')
+            || \CSite::InDir('/personal/')
             || \CSite::InDir('/search/')
             || \CSite::InDir('/catalog/')
             || \CSite::InDir('/catalog/special/')
@@ -57,7 +59,9 @@ class Init
         global $APPLICATION;
 
         if (
-            \CSite::InDir('/personal/cart/')
+            \CSite::InDir('/basket/')
+            || \CSite::InDir('/order/')
+            || \CSite::InDir('/personal/cart/')
             || \CSite::InDir('/personal/cart/order/')
         ){
             return true;

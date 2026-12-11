@@ -157,10 +157,10 @@ class Order {
         }
     }
 
-    public static function OnSaleComponentOrderResultPreparedHandler(\Bitrix\Main\Event $event)
+    public static function OnSaleComponentOrderResultPreparedHandler($order, &$userResult, $request, &$params, &$arResult)
     {
         global $USER;
-        if (!$USER || !$USER->IsAuthorized()) {
+        if (!$USER || !$USER->IsAuthorized() || (($params['INNO_CHECKOUT'] ?? '') === 'Y' && $request->isPost())) {
             return;
         }
 
@@ -220,14 +220,12 @@ class Order {
                 }
 
                 if (!$hasValue && !empty($src[$code])) {
-                    $p['VALUE'] = $src[$code];
+                    $p['VALUE'] = is_array($p['VALUE'] ?? null) ? [$src[$code]] : $src[$code];
                 }
             }
             unset($p);
         };
 
-        /** @var array $arResult */
-        $arResult =& $event->getParameter('arResult');
 
         // Новый шаблон (sale.order.ajax): JS_DATA -> ORDER_PROP -> properties
         if (!empty($arResult['JS_DATA']['ORDER_PROP']['properties']) && is_array($arResult['JS_DATA']['ORDER_PROP']['properties'])) {

@@ -38,6 +38,7 @@ Rest\Autoloader::getLoader()->addClassMap(require __DIR__.'/include/autoload_map
 
 //Битрикс события
 include_once __DIR__.'/include/Rest/Events/events.php';
+require_once __DIR__.'/include/checkout.php';
 
 $GLOBALS['OPT'] = [];
 
