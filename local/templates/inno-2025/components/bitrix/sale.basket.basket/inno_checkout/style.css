@@ -1,0 +1,16 @@
+#basket-root .basket-checkout-container { background: #f6f6f6; padding: 24px 20px; border: 0; border-radius: 8px; }
+#basket-root .basket-checkout-block-btn button { width: 100%; background: #158183; color: white; border: 0; border-radius: 8px; }
+#basket-root .basket-items-list-wrapper { border-radius: 8px; }
+#basket-root .basket-item-image { border-radius: 8px; }
+#basket-root .basket-item-info-name-link { color: inherit; font-weight: 600; }
+@media (min-width: 992px) {
+    #basket-root { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 0 40px; align-items: start; }
+    #basket-root > .row { grid-column: 1; min-width: 0; }
+    #basket-root > .row:last-child { grid-column: 2; grid-row: 1 / span 2; }
+    #basket-root .basket-checkout-container, #basket-root .basket-checkout-section-inner { display: flex; flex-direction: column; align-items: stretch; }
+    #basket-root .basket-checkout-section { width: 100%; }
+}
+.inno-basket-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px; }
+.inno-basket-actions button { background: transparent; border: 0; color: #555; }
+.inno-basket-actions button:disabled { opacity: .5; }
+.inno-basket-select { display: inline-flex; gap: 8px; align-items: center; font-weight: normal; }

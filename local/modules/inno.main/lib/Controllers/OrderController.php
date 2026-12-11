@@ -323,7 +323,6 @@ class OrderController extends JsonController
     public function initOrderFormAction()
     {
         $app = \Bitrix\Main\Application::getInstance();
-        $currencySymbolList = CurrencyManager::getSymbolList();
 
         $addressId = $app->getCurrentRoute()->getParameterValue('addressId');
 
@@ -381,10 +380,20 @@ class OrderController extends JsonController
         $basketDTO = $basketManager->getDTOByCurrentUser();
         $orderFormDTO->basket = BasketResource::build($basketDTO);
        
+        return $this->calculateCheckoutOptions($orderFormDTO);
+    }
+
+    /** Calculate the same options for the legacy API and a Bitrix order in progress. */
+    public function calculateCheckoutOptions(Form $orderFormDTO): Form
+    {
+        $currencySymbolList = CurrencyManager::getSymbolList();
+        $orderFormDTO->payments = [];
+        $majorExpressDeliveryTime = 0;
+        $returnDateDeliverySamoreturn = '';
         $isOnlyCoursesInCart = true; // предполагаем, что все курсы, пока не найдём обратное
 
         foreach ($orderFormDTO->basket['items'] as $item) {
-            if ($item['iblock_id'] !== COURSES_IB) {
+            if ((int)$item['iblock_id'] !== (int)COURSES_IB) {
                 // нашли не-курс — значит, корзина не состоит только из курсов
                 $isOnlyCoursesInCart = false;
             }
@@ -406,28 +415,24 @@ class OrderController extends JsonController
 
             $calcData = CalcMajorExpressDeliveryBaseWithCowellmediAction::get($orderFormDTO);
             
-            if ($calcData['sum'] !== 0){
-                Loader::includeModule('devinsight.major');
-                $majorExpressAPIClient = WebClient::getInstance();
-                $calcResultMajorExpress = $majorExpressAPIClient->calc(
-                    [
-                        'CITY_NAME' => $orderFormDTO->address['city']
-                    ], 0, $calcData['quantity'],
-                    $calcData['sum']);
-                
-                if(isset($calcResultMajorExpress['errorCode']) &&  $calcResultMajorExpress['errorCode'] =='notDeliveryCity'){
-                    $majorExpressPrice = 0;
-                    $majorNotShipping = true;
+            $majorExpressPrice = 0;
+            if ((float)$calcData['sum'] > 0) {
+                $majorNotShipping = true;
+                try {
+                    if (Loader::includeModule('devinsight.major')) {
+                        $tariff = WebClient::getInstance()->calc(
+                            ['CITY_NAME' => $orderFormDTO->address['city']], 0, $calcData['quantity'], $calcData['sum']
+                        );
+                        if (empty($tariff['errorCode']) && is_numeric($tariff['Tariff'] ?? null)) {
+                            $majorExpressPrice = (float)$tariff['Tariff'] + (float)($tariff['Insurance'] ?? 0);
+                            $majorExpressDeliveryTime = (int)($tariff['DeliveryTime'] ?? 0);
+                            $majorNotShipping = false;
+                        }
+                    }
+                } catch (\Exception $exception) {
+                    AddMessage2Log($exception->getMessage(), 'inno.delivery.major');
                 }
-                $majorExpressPrice = $calcResultMajorExpress['Tariff'] + $calcResultMajorExpress['Insurance'];
-                $majorExpressDeliveryTime = $calcResultMajorExpress['DeliveryTime'];
-
-                //\Rest\Log\Log::uLog($calcResultMajorExpress, 'major4::' . date('Y-m-d'));
-            } else {
-                $majorExpressPrice = 0;
             }
-
-            //\Rest\Log\Log::uLog([$calcData, $calcResultMajorExpress, $orderFormDTO], 'major2::' . date('Y-m-d'));
 
             $currentDateTime = new \DateTime();
             $nowTime = new \DateTimeImmutable();
@@ -600,7 +605,7 @@ class OrderController extends JsonController
             // проверим текущий день
             $firstDay = $array[0];
             $nowTime = new \DateTimeImmutable();
-            $nowTime->add(\DateInterval::createFromDateString('90 minutes'));
+            $nowTime = $nowTime->modify('+90 minutes');
             foreach ($firstDay['time'] as $keyPartTime => $partTime) {
                 $timeStartEnd = explode(' - ', $partTime);
                 $timeEndDateTime = new \DateTimeImmutable($timeStartEnd[0]);
@@ -617,6 +622,13 @@ class OrderController extends JsonController
 
             $array[0] = $firstDay;
             $ourCuriersDates = $array;
+            $returnDateDeliveryHaveCurierDateType = null;
+            foreach ($ourCuriersDates as $day) {
+                if ($day['enabled'] && !empty($day['time'])) {
+                    $returnDateDeliveryHaveCurierDateType = \DateTimeImmutable::createFromFormat('!d.m.Y', $day['date'])->format('Y-m-d');
+                    break;
+                }
+            }
             $array = [];
         }
         // Нашим курьером : end
@@ -747,7 +759,7 @@ class OrderController extends JsonController
             // проверим текущий день
             $firstDay = $array[0];
             $nowTime = new \DateTimeImmutable();
-            $nowTime->add(\DateInterval::createFromDateString('90 minutes'));
+            $nowTime = $nowTime->modify('+90 minutes');
             foreach ($firstDay['time'] as $keyPartTime => $partTime) {
                 $timeStartEnd = explode(' - ', $partTime);
                 $timeEndDateTime = new \DateTimeImmutable($timeStartEnd[0]);
@@ -847,7 +859,7 @@ class OrderController extends JsonController
                 ]
             ];
 
-            if ($orderFormDTO->address['city'] == 'Москва') {
+            if (($orderFormDTO->address['city'] ?? '') === 'Москва') {
                 $orderFormDTO->delivery = array_merge($orderFormDTO->delivery,
                     [
                         [
@@ -927,8 +939,7 @@ class OrderController extends JsonController
                         ]);
                 }
             }
-            elseif ($orderFormDTO->address['region'] == 'Московская область' ||
-                $orderFormDTO->address['region'] == 'Центральный федеральный округ;Московская область') {
+            elseif (in_array($orderFormDTO->address['region'] ?? '', ['Московская область', 'Центральный федеральный округ;Московская область'], true)) {
 
                 if (! $majorNotShipping) {
                     $orderFormDTO->delivery = array_merge(

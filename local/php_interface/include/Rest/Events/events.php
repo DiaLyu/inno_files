@@ -67,7 +67,7 @@ $eventManager->addEventHandler("sale", "OnSaleCheckPrepareData", ['Rest\Catalog\
 //Заказы дистрибьютора не попадают в 1С
 $eventManager->addEventHandler("sale", "OnBeforeOrderAdd", ['Rest\Catalog\Order', 'OnBeforeOrderAddHandler']);
 
-$eventManager->addEventHandler("sale", "OnSaleComponentOrderResultPrepared", ['Rest\Catalog\Order', 'OnSaleComponentOrderResultPreparedHandler']);
+$eventManager->addEventHandlerCompatible("sale", "OnSaleComponentOrderResultPrepared", ['Rest\Catalog\Order', 'OnSaleComponentOrderResultPreparedHandler']);
 
 /**
  *	Пользователь
